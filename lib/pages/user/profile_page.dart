@@ -1178,41 +1178,55 @@ class _ProfilePageState extends State<ProfilePage>
 
   void _showEditOptions() {
     Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: AppColors.cardBg,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('update_profile_media'.tr, style: AppTextStyles.h2),
-            const SizedBox(height: 20),
-            _buildEditOption(HugeIcons.strokeRoundedUser, 'update_avatar'.tr, () {
-              Get.back();
-              controller.pickAndUploadPhoto('avatar');
-            }),
-            _buildEditOption(
-              HugeIcons.strokeRoundedImage01,
-              'update_cover_photo'.tr,
-              () {
-                Get.back();
-                controller.pickAndUploadPhoto('cover');
-              },
+      Material(
+        color: AppColors.cardBg,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        clipBehavior: Clip.antiAlias,
+        child: SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: Get.height * 0.75),
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('update_profile_media'.tr, style: AppTextStyles.h2),
+                    const SizedBox(height: 20),
+                    _buildEditOption(
+                      HugeIcons.strokeRoundedUser,
+                      'update_avatar'.tr,
+                      () {
+                        Get.back();
+                        controller.pickAndUploadPhoto('avatar');
+                      },
+                    ),
+                    _buildEditOption(
+                      HugeIcons.strokeRoundedImage01,
+                      'update_cover_photo'.tr,
+                      () {
+                        Get.back();
+                        controller.pickAndUploadPhoto('cover');
+                      },
+                    ),
+                    _buildEditOption(
+                      HugeIcons.strokeRoundedSettings01,
+                      'more_settings'.tr,
+                      () {
+                        Get.back();
+                        Get.to(() => const SettingsPage());
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ),
+              ),
             ),
-            _buildEditOption(
-              HugeIcons.strokeRoundedSettings01,
-              'more_settings'.tr,
-              () {
-                Get.back();
-                Get.to(() => const SettingsPage());
-              },
-            ),
-            const SizedBox(height: 10),
-          ],
+          ),
         ),
       ),
+      isScrollControlled: true,
     );
   }
 
