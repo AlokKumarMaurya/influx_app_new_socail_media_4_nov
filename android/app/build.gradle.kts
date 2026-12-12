@@ -16,8 +16,8 @@ plugins {
 val keystorePropertiesCandidates = listOf(
     rootProject.file("key.properties"),
     project.file("key.properties"),
-    rootProject.file("key(1).properties"),
-    project.file("key(1).properties"),
+    rootProject.file("key.properties"),
+    project.file("key.properties"),
     rootProject.file("key.properties.txt"),
     project.file("key.properties.txt"),
     rootProject.file("keystore.properties"),
